@@ -5,6 +5,9 @@
 
 let moves = ["rock", "paper", "scissors"];
 
+let humanScore = 0;
+let computerScore = 0;
+
 function getComputerChoice(moves) {
     let randomMove = Math.floor(Math.random() * moves.length);
     return moves[randomMove];
