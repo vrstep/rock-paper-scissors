@@ -32,7 +32,7 @@ function playRound(humanChoice, computerChoice) {
         console.log("Computer wins! Paper beats rock");
         computerScore++;
     } else if (humanChoice == "rock" && computerChoice == "scissors") {
-        console.log("You win! Rocks beats scissors");
+        console.log("You win! Rock beats scissors");
         humanScore++;
     } else if (humanChoice == "paper" && computerChoice == "rock") {
         console.log("You win! Paper beats rock");
@@ -40,10 +40,10 @@ function playRound(humanChoice, computerChoice) {
     } else if (humanChoice == "paper" && computerChoice == "paper") {
         console.log("It's a tie");
     } else if ((humanChoice = "paper" && computerChoice == "scissors")) {
-        console.log("Computer wins! Paper beats scissors");
+        console.log("Computer wins! Scissors beat paper");
         computerScore++;
     } else if (humanChoice == "scissors" && computerChoice == "rock") {
-        console.log("Computer wins! Scissors beat scissors");
+        console.log("Computer wins! Rock beats scissors");
         computerScore++;
     } else if (humanChoice == "scissors" && computerChoice == "paper") {
         console.log("You win! Scissors beat paper");
@@ -52,11 +52,19 @@ function playRound(humanChoice, computerChoice) {
         console.log("It's a tie!");
     }
 }
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice(moves);
 
-console.log(humanSelection);
-console.log(computerSelection);
+function playGame() {
+    for (let i = 0; i < 5; i++) {
+        const humanSelection = getHumanChoice();
+        const computerSelection = getComputerChoice(moves);
+        playRound(humanSelection, computerSelection);
+    }
+    if (humanScore > computerScore) {
+        console.log(`Human is the winner! You got ${humanScore} points`);
+    } else console.log(`Computer is the winner! Computer got ${computerScore}`);
+}
+
+console.log(playGame());
 
 // console.log(getHumanChoice());
 // console.log(playRound(humanSelection, computerSelection));
