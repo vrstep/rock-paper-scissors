@@ -8,9 +8,9 @@ let moves = ["rock", "paper", "scissors"];
 let humanScore = 0;
 let computerScore = 0;
 
-function getComputerChoice(moves) {
-    let randomMove = Math.floor(Math.random() * moves.length);
-    return moves[randomMove];
+function getComputerChoice(arr) {
+    let randomMove = Math.floor(Math.random() * arr.length);
+    return arr[randomMove];
 }
 
 function getHumanChoice() {
@@ -25,5 +25,38 @@ function getHumanChoice() {
     return humanChoice.toLowerCase();
 }
 
-console.log(getComputerChoice(moves));
-console.log(getHumanChoice());
+function playRound(humanChoice, computerChoice) {
+    if (humanChoice == "rock" && computerChoice == "rock") {
+        console.log("It's a tie");
+    } else if (humanChoice == "rock" && computerChoice == "paper") {
+        console.log("Computer wins! Paper beats rock");
+        computerScore++;
+    } else if (humanChoice == "rock" && computerChoice == "scissors") {
+        console.log("You win! Rocks beats scissors");
+        humanScore++;
+    } else if (humanChoice == "paper" && computerChoice == "rock") {
+        console.log("You win! Paper beats rock");
+        humanScore++;
+    } else if (humanChoice == "paper" && computerChoice == "paper") {
+        console.log("It's a tie");
+    } else if ((humanChoice = "paper" && computerChoice == "scissors")) {
+        console.log("Computer wins! Paper beats scissors");
+        computerScore++;
+    } else if (humanChoice == "scissors" && computerChoice == "rock") {
+        console.log("Computer wins! Scissors beat scissors");
+        computerScore++;
+    } else if (humanChoice == "scissors" && computerChoice == "paper") {
+        console.log("You win! Scissors beat paper");
+        humanScore++;
+    } else if (humanChoice == "scissors" && computerChoice == "scissors") {
+        console.log("It's a tie!");
+    }
+}
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice(moves);
+
+console.log(humanSelection);
+console.log(computerSelection);
+
+// console.log(getHumanChoice());
+// console.log(playRound(humanSelection, computerSelection));
