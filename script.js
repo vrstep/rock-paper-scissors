@@ -3,9 +3,10 @@
 // Computer's choice: randomly output rock, paper or scissors
 // Human moves will work by prompting user
 
-const rockBtn = document.querySelector("#rock-btn");
-const paperBtn = document.querySelector("#paper-btn");
-const scissorsBtn = document.querySelector("#scissors-btn");
+let btnContainer = document.querySelector(".btn-container");
+const rockBtn = document.querySelector("#rock");
+const paperBtn = document.querySelector("#paper");
+const scissorsBtn = document.querySelector("#scissors");
 
 let moves = ["rock", "paper", "scissors"];
 
@@ -56,6 +57,22 @@ function playRound(humanChoice, computerChoice) {
         console.log("It's a tie!");
     }
 }
+
+btnContainer.addEventListener("click", (e) => {
+    let target = e.target;
+
+    switch (target.id) {
+        case "rock":
+            console.log("bibboo");
+            break;
+        case "paper":
+            console.log("pippa");
+            break;
+        case "scissors":
+            console.log("koharu");
+            break;
+    }
+});
 
 function playGame() {
     for (let i = 0; i < 5; i++) {
