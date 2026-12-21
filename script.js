@@ -9,6 +9,8 @@ const paperBtn = document.querySelector("#paper");
 const scissorsBtn = document.querySelector("#scissors");
 
 const scoreContainer = document.querySelector(".score-container");
+const scoreList = document.createElement("ul");
+const score = document.createElement("li");
 const scoreText = document.createElement("span");
 scoreContainer.appendChild(scoreText);
 
@@ -39,26 +41,34 @@ function playRound(humanChoice, computerChoice) {
         scoreText.textContent = "It's a tie";
         console.log("It's a tie");
     } else if (humanChoice == "rock" && computerChoice == "paper") {
+        scoreText.textContent = "Computer wins! Paper beats rock";
         console.log("Computer wins! Paper beats rock");
         computerScore++;
     } else if (humanChoice == "rock" && computerChoice == "scissors") {
+        scoreText.textContent = "You win! Rock beats scissors";
         console.log("You win! Rock beats scissors");
         humanScore++;
     } else if (humanChoice == "paper" && computerChoice == "rock") {
+        scoreText.textContent = "You win! Paper beats rock";
         console.log("You win! Paper beats rock");
         humanScore++;
     } else if (humanChoice == "paper" && computerChoice == "paper") {
+        scoreText.textContent = "It's a tie";
         console.log("It's a tie");
     } else if (humanChoice == "paper" && computerChoice == "scissors") {
+        scoreText.textContent = "Computer wins! Scissors beat paper";
         console.log("Computer wins! Scissors beat paper");
         computerScore++;
     } else if (humanChoice == "scissors" && computerChoice == "rock") {
+        scoreText.textContent = "Computer wins! Rock beats scissors";
         console.log("Computer wins! Rock beats scissors");
         computerScore++;
     } else if (humanChoice == "scissors" && computerChoice == "paper") {
+        scoreText.textContent = "You win! Scissors beat paper";
         console.log("You win! Scissors beat paper");
         humanScore++;
     } else if (humanChoice == "scissors" && computerChoice == "scissors") {
+        scoreText.textContent = "It's a tie";
         console.log("It's a tie!");
     }
 }
