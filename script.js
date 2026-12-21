@@ -3,6 +3,10 @@
 // Computer's choice: randomly output rock, paper or scissors
 // Human moves will work by prompting user
 
+const rockBtn = document.querySelector("#rock-btn");
+const paperBtn = document.querySelector("#paper-btn");
+const scissorsBtn = document.querySelector("#scissors-btn");
+
 let moves = ["rock", "paper", "scissors"];
 
 let humanScore = 0;
@@ -64,7 +68,7 @@ function playGame() {
     } else console.log(`Computer is the winner! Computer got ${computerScore}`);
 }
 
-console.log(playGame());
+// console.log(playGame());
 
 // console.log(getHumanChoice());
 // console.log(playRound(humanSelection, computerSelection));
