@@ -8,6 +8,10 @@ const rockBtn = document.querySelector("#rock");
 const paperBtn = document.querySelector("#paper");
 const scissorsBtn = document.querySelector("#scissors");
 
+const scoreContainer = document.querySelector(".score-container");
+const scoreText = document.createElement("span");
+scoreContainer.appendChild(scoreText);
+
 let moves = ["rock", "paper", "scissors"];
 
 let humanScore = 0;
@@ -32,6 +36,7 @@ function getHumanChoice() {
 
 function playRound(humanChoice, computerChoice) {
     if (humanChoice == "rock" && computerChoice == "rock") {
+        scoreText.textContent = "It's a tie";
         console.log("It's a tie");
     } else if (humanChoice == "rock" && computerChoice == "paper") {
         console.log("Computer wins! Paper beats rock");
@@ -44,7 +49,7 @@ function playRound(humanChoice, computerChoice) {
         humanScore++;
     } else if (humanChoice == "paper" && computerChoice == "paper") {
         console.log("It's a tie");
-    } else if ((humanChoice = "paper" && computerChoice == "scissors")) {
+    } else if (humanChoice == "paper" && computerChoice == "paper") {
         console.log("Computer wins! Scissors beat paper");
         computerScore++;
     } else if (humanChoice == "scissors" && computerChoice == "rock") {
@@ -60,24 +65,29 @@ function playRound(humanChoice, computerChoice) {
 
 btnContainer.addEventListener("click", (e) => {
     let target = e.target;
+    let humanSelection;
+    let computerSelection = getComputerChoice(moves);
 
     switch (target.id) {
         case "rock":
-            console.log("bibboo");
+            humanSelection = "rock";
+            playRound(humanSelection, computerSelection);
             break;
         case "paper":
-            console.log("pippa");
+            humanSelection = "paper";
+            playRound(humanSelection, computerSelection);
             break;
         case "scissors":
-            console.log("koharu");
+            humanSelection = "scissors";
+            playRound(humanSelection, computerSelection);
             break;
     }
 });
 
 function playGame() {
     for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice(moves);
+        // const humanSelection = getHumanChoice();
+        // const computerSelection = getComputerChoice(moves);
         playRound(humanSelection, computerSelection);
     }
     if (humanScore > computerScore) {
