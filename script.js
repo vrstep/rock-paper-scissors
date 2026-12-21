@@ -14,6 +14,17 @@ const score = document.createElement("li");
 const scoreText = document.createElement("span");
 scoreContainer.appendChild(scoreText);
 
+const gameWindow = document.querySelector(".game-window");
+const humanPickImage = document.createElement("img");
+const computerPickImage = document.createElement("img");
+
+const humanScoreContainer = document.createElement("span");
+const computerScoreContainer = document.createElement("span");
+
+gameWindow.appendChild(humanScoreContainer);
+gameWindow.appendChild(humanPickImage);
+gameWindow.appendChild(computerPickImage);
+
 let moves = ["rock", "paper", "scissors"];
 
 let humanScore = 0;
@@ -80,30 +91,34 @@ btnContainer.addEventListener("click", (e) => {
 
     switch (target.id) {
         case "rock":
-            humanSelection = "rock";
-            playRound(humanSelection, computerSelection);
+            humanSelection = target.id;
+            humanPickImage.src = `img/${humanSelection}.png`;
+            computerPickImage.src = `img/${computerSelection}.png`;
+            playGame(humanSelection, computerSelection);
             break;
         case "paper":
-            humanSelection = "paper";
-            playRound(humanSelection, computerSelection);
+            humanSelection = target.id;
+            humanPickImage.src = `img/${humanSelection}.png`;
+            computerPickImage.src = `img/${computerSelection}.png`;
+            playGame(humanSelection, computerSelection);
             break;
         case "scissors":
-            humanSelection = "scissors";
-            playRound(humanSelection, computerSelection);
+            humanSelection = target.id;
+            humanPickImage.src = `img/${humanSelection}.png`;
+            computerPickImage.src = `img/${computerSelection}.png`;
+            playGame(humanSelection, computerSelection);
             break;
     }
 });
 
-function playGame() {
-    for (let i = 0; i < 5; i++) {
-        // const humanSelection = getHumanChoice();
-        // const computerSelection = getComputerChoice(moves);
-        playRound(humanSelection, computerSelection);
-    }
-    if (humanScore > computerScore) {
-        console.log(`Human is the winner! You got ${humanScore} points`);
-    } else console.log(`Computer is the winner! Computer got ${computerScore}`);
-}
+// function playGame(humanSelection, computerSelection) {
+//     while (humanScore <= 5 || computerScore <= 5) {
+//         playRound(humanSelection, computerSelection);
+//     }
+//     if (humanScore > computerScore) {
+//         console.log(`Human is the winner! You got ${humanScore} points`);
+//     } else console.log(`Computer is the winner! Computer got ${computerScore}`);
+// }
 
 // console.log(playGame());
 
