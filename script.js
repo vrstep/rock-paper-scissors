@@ -49,7 +49,7 @@ function playRound(humanChoice, computerChoice) {
         humanScore++;
     } else if (humanChoice == "paper" && computerChoice == "paper") {
         console.log("It's a tie");
-    } else if (humanChoice == "paper" && computerChoice == "paper") {
+    } else if (humanChoice == "paper" && computerChoice == "scissors") {
         console.log("Computer wins! Scissors beat paper");
         computerScore++;
     } else if (humanChoice == "scissors" && computerChoice == "rock") {
