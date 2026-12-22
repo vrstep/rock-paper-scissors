@@ -111,16 +111,12 @@ btnContainer.addEventListener("click", (e) => {
     }
 });
 
-// function playGame(humanSelection, computerSelection) {
-//     while (humanScore <= 5 || computerScore <= 5) {
-//         playRound(humanSelection, computerSelection);
-//     }
-//     if (humanScore > computerScore) {
-//         console.log(`Human is the winner! You got ${humanScore} points`);
-//     } else console.log(`Computer is the winner! Computer got ${computerScore}`);
-// }
-
-// console.log(playGame());
+function playGame(humanSelection, computerSelection) {
+    playRound(humanSelection, computerSelection);
+    if (humanScore > computerScore) {
+        console.log(`Human is the winner! You got ${humanScore} points`);
+    } else console.log(`Computer is the winner! Computer got ${computerScore}`);
+}
 
 // console.log(getHumanChoice());
 // console.log(playRound(humanSelection, computerSelection));

@@ -65,12 +65,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .score-container {
+    display: flex;
+    align-items: center;
     width: 250px;
     text-align: center;
 }
 
 .game-window {
     display: flex;
+    justify-content: center;
     align-items: center;
     width: 700px;
     height: 500px;
