@@ -52,8 +52,8 @@ function getHumanChoice() {
     return humanChoice.toLowerCase();
 }
 
-humanScoreContainer.textContent = "You: ";
-computerScoreContainer.textContent = "Computer: ";
+humanScoreContainer.textContent = "You: " + 0;
+computerScoreContainer.textContent = "Computer: " + 0;
 
 function playRound(humanChoice, computerChoice) {
     if (humanChoice == "rock" && computerChoice == "rock") {
