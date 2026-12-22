@@ -56,30 +56,33 @@ h1, h2, h3, h4, h5, h6 {
 .game-container {
     display: flex;
     justify-content: center;
+    align-items: center;
 }
 
 .left-side {
     display: flex;
+
     flex-direction: column;
     align-items: center;
 }
 
 .score-container {
     display: flex;
-    align-items: center;
-    width: 250px;
-    text-align: center;
+    gap: 40px;
+}
+
+img {
+  width: 200px;
+  height: auto;
 }
 
 .game-window {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
-    width: 700px;
-    height: 500px;
 }
 
-.game-window > * {
-    width: auto;
-    height: 300px;
+.image-container {
+  display: flex;
 }
