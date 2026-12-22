@@ -138,4 +138,10 @@ function playGame(humanSelection, computerSelection) {
             resultText.textContent = `GGs, game is over! Computer got ${computerScore}`;
         return;
     } else playRound(humanSelection, computerSelection);
+    if (humanScore == 5 || computerScore == 5) {
+        if (humanScore > computerScore) {
+            resultText.textContent = `Congratulations! You are the winner, you got ${humanScore} points!`;
+        } else
+            resultText.textContent = `GGs, game is over! Computer got ${computerScore}`;
+    }
 }
