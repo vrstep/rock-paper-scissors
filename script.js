@@ -125,9 +125,10 @@ function playGame(humanSelection, computerSelection) {
     gameRound++;
     if (humanScore == 5 || computerScore == 5) {
         console.log("game over");
+        if (humanScore > computerScore) {
+            scoreText.textContent = `Congratulations! You are the winner, you got ${humanScore} points!`;
+        } else
+            scoreText.textContent = `GGs, game is over! Computer got ${computerScore}`;
         return;
     } else playRound(humanSelection, computerSelection);
-    if (humanScore > computerScore) {
-        console.log(`Human is the winner! You got ${humanScore} points`);
-    } else console.log(`Computer is the winner! Computer got ${computerScore}`);
 }
