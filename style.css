@@ -53,8 +53,16 @@ h1, h2, h3, h4, h5, h6 {
   isolation: isolate;
 }
 
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
 .game-container {
     display: flex;
+    gap: 60px;
     justify-content: center;
     align-items: center;
 }
@@ -72,8 +80,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 img {
-  width: 200px;
-  height: auto;
+  width: auto;
 }
 
 .game-window {
@@ -85,4 +92,12 @@ img {
 
 .image-container {
   display: flex;
+  border: 4px solid black;
+  border-radius: 12px;
+  height: 300px;
+  width: 600px;
+}
+
+.result-container {
+  width: 250px;
 }
